@@ -28,16 +28,9 @@ export function computeTimeBounds(spans: SpanOut[]): TimeBounds {
 }
 
 const MIN_WIDTH_PCT = 0.6;
-/** Largest offset that still leaves room for a minimum-width marker. */
 const MAX_OFFSET_PCT = 100 - MIN_WIDTH_PCT;
 
-/**
- * Position (as percentages of `bounds.totalMs`) of a span's waterfall bar.
- *
- * The offset is capped at `MAX_OFFSET_PCT` so the minimum-width marker of a
- * span that starts at the right boundary (a zero-duration final checkpoint,
- * for example) stays inside the track instead of overflowing it.
- */
+/** Position (as percentages of `bounds.totalMs`) of a span's waterfall bar. */
 export function timelinePosition(
   span: SpanOut,
   bounds: TimeBounds
